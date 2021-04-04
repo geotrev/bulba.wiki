@@ -23,4 +23,4 @@ elementWillUnmount() {
 }
 ```
 
-There are virtually no restraints as far as how you would like to utilize DOM events. 
+There are virtually no restraints as far as how to utilize DOM events. 
