@@ -1,4 +1,4 @@
-As mentioned in the [Use properties & state]() article, you can still use vanilla properties in the constructor/class. The only difference is such properties _will not_ affect render state in any way.
+As mentioned in the [Use properties & state](https://github.com/geotrev/upgraded-element/wiki/Use-properties-&-state) article, you can still use vanilla properties in the constructor/class. The only difference is such properties _will not_ affect render state in any way.
 
 So what does that mean? Let's look at this example:
 
@@ -61,7 +61,7 @@ Luckily, you can still use those upgrade features directly.
 
 ---
 
-UpgradedElement comes with a handful of methods to manually control things like rendering. You can even manually call lifecycle hooks, too.
+UpgradedElement comes with a [handful of methods](https://github.com/geotrev/upgraded-element/wiki/Internal-methods) to manually control things like rendering. You can even manually call lifecycle hooks, too.
 
 To start, let's try to mimic the behavior of UpgradedElement's render lifecycle while using a custom property with accessors. We'll borrow the previous `isOpen` example as a base:
 
