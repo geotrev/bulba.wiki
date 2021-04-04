@@ -1,1 +1,92 @@
-state
+Properties are the internal state mechanism in UpgradedElement. Defining a property will always hook it into the render lifecycle, similar to how state works in React. Note that it's still possible to set your own properties in the constructor, and even create your own [custom render behavior] around them.
+
+Define your properties using the static `properties` getter. 
+
+Each entry is the property name and its configuration object. Property names should always be `camelCase`.
+
+Here's a quick example:
+
+```js
+class MyCoolElement extends UpgradedElement {
+  static get properties() {
+    return {
+      propertyCount: {
+        default: 2,
+        type: "number",
+        reflected: true,
+      },
+      countTag: {
+        default: (this) => {
+          const count = this.getAttribute("property-count")
+          return `<div>There's ${count} properties</div>`
+        },
+        type: "string",
+        safe: true,
+      },
+    }
+  }
+
+  // ...
+}
+```
+Here we've created two properties: `propertyCount` and `countTag`. Each demonstrates how you can enact simple dynamics with the configuration object. There are more, of course, but let's go one at a time.
+
+## Property Configuration
+
+Configuration is optional. Simply setting the property configuration to an empty object (`{}`) will be enough to upgrade a property into the render lifecycle.
+
+Here are the available options:
+
+### `default`
+
+**Type:** `String`, `Function`
+
+The default value for the property. 
+
+If you use a callback, it receives the `this` of your class (the HTML element itself). You're unable to access `this` from the static getters, so this is mainly a workaround. The function will be called during the ugprade stage and during any subsequent re-renders.
+
+### `type`
+
+**Type:** `String`
+
+`type` should describe the data type for your property. Any time the property is set or changed, its type will be checked too. All primitive values are accepted. 
+
+Object shape / enum support TBD. 
+
+Here are some types you can define:
+
+- `string`
+- `number`
+- `symbol`
+- `object`
+- `array`
+- `function`
+- `boolean`
+- `bigint`
+
+### `reflected`
+
+**Type::** `Boolean`
+**Default:**: `false`
+
+If `true`, the property should reflect onto the host element as an attribute. The property name reflects in kebab-case. E.g., `myProp` becomes `my-prop`.
+
+### `safe`
+
+**Type:** `Boolean`
+**Default:** `false`
+
+If you're using a string as the property value, this will tell UpgradedElement to sanitize it and replace unsafe special characters with [HTML-safe values](https://www.w3schools.com/html/html_entities.asp).
+
+## Updating a Property
+
+A property in UpgradedElement is like any instance property on a JavaScript class. The difference is that it will be upgraded by default to hook into the render lifecycle.
+
+Every time an upgraded property changes it will trigger the following steps (in order):
+
+1. `elementAttributeChanged`, if reflected
+2. `elementPropertyChanged`
+3. Re-render to reflect the new property / attribute changes into the shadow root.
+4. `elementDidUpdate`
+
+See [lifecycle](https://github.com/geotrev/upgraded-element/wiki/Use-lifecycle-methods) methods for how you can hook into property changes to affect render state.
