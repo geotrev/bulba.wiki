@@ -100,7 +100,7 @@ class MyCoolElement extends UpgradedElement {
 }
 ```
 
-**NOTE:** `requestRender` is asynchronous. See [Internal Methods and Hooks](#internal-methods-and-hooks) below on how you can track render-state using `elementDidUpdate`.
+**NOTE:** `requestRender` is asynchronous. See [Use lifecycle methods](https://github.com/geotrev/upgraded-element/wiki/Use-lifecycle-methods) to learn how you can track render-state.
 
 This is very verbose and probably not how you want to write a custom property yourself. But here, that's the point: it's an escape hatch that you can use if the current tooling doesn't quite fit your use-case. 
 
