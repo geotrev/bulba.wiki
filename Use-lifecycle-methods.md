@@ -1,8 +1,8 @@
-As mentioned previously, UpgradedElement provides its own custom lifecycle methods, but also gives you the option to use the [built-in callbacks](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#Using_the_lifecycle_callbacks) as well. There is [one caveat](#using-custom-element-lifecycle-callbacks) to using the native callbacks, though.
+UpgradedElement provides a thin wrapper around the native [custom element lifecycles](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#Using_the_lifecycle_callbacks). The purpose of these is to add more fidelity to the render lifecycle.
 
-The purpose of these is to add more fidelity to the render lifecycle.
+If you do choose to use the native callbacks directly, there is [one caveat](#using-custom-element-lifecycle-callbacks).
 
-#### Methods
+## Methods
 
 - `elementDidConnect`: Called at the beginning of `connectedCallback`, when the element has been attached to the DOM, but before the shadow root's HTML/styles have been rendered. Ideal for initializing any internal properties or data that need to be ready before the first render.
 
@@ -16,7 +16,7 @@ The purpose of these is to add more fidelity to the render lifecycle.
 
 - `elementWillUnmount`: Called by `disconnectedCallback`, right before the element's virtual DOM tree is cleaned up. Ideal for unregistering event listeners, timers, or the like.
 
-#### Using Custom Element Lifecycle Callbacks
+## Using Custom Element Lifecycle Callbacks
 
 UpgradedElement piggybacks off the native lifecycle callbacks, which means if you use them, you should also call `super` to get the custom logic added by the base class. **This is especially true of `connectedCallback` and `disconnectedCallback`, which triggers the initial render and DOM cleanup steps, respectively.**
 
