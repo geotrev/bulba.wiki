@@ -55,13 +55,13 @@ class MyCoolElement extends UpgradedElement {
 }
 ```
 
-Well, nothing happens, actually! The `properties` definitely is completely ignored. In this case, you've "opted out" of the features the moment you wrote either a setter or a getter.
+Well, nothing happens, actually! The `properties` definition is completely ignored. In this case, you've "opted out" of the upgrade feature the moment you wrote either a setter or a getter.
 
-But wait! There's a way to still get those features.
+Luckily, you can still use those upgrade features directly.
 
 ---
 
-UpgradedElement comes with a handful of methods to manually control things like rendering. And yes, you can even manually call lifecycle hooks, too.
+UpgradedElement comes with a handful of methods to manually control things like rendering. You can even manually call lifecycle hooks, too.
 
 To start, let's try to mimic the behavior of UpgradedElement's render lifecycle while using a custom property with accessors. We'll borrow the previous `isOpen` example as a base:
 
