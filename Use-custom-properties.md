@@ -24,7 +24,9 @@ class MyCoolElement extends UpgradedElement {
 }
 ```
 
-Here, we have the `_isOpen` property, which is paired with `get`/`set` accessors. In this scenario, _you_ control the outcome of your property. It's effectively invisible to UpgradedElement and all its features. In fact, if you were to then add `isOpen` to the `properties` getter, what do you think happens?
+Here, we have the `_isOpen` property, which is paired with `get`/`set` accessors. In this scenario, _you_ control the outcome of your property. It's effectively invisible to UpgradedElement and all its features.
+
+If you were to then add `isOpen` to the `properties` getter, what do you think happens?
 
 ```js
 class MyCoolElement extends UpgradedElement {
