@@ -22,3 +22,5 @@ elementWillUnmount() {
   this.button.removeEventListener("click", this.handleClick)
 }
 ```
+
+There are virtually no restraints as far as how you would like to utilize DOM events. 
