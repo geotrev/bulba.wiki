@@ -1,4 +1,4 @@
-Because not all technical designs in the wild can service every use-case, here are some hooks to access the methods which handle renders, type checking, and the like.
+Because not all technical designs in the wild can service every use-case, here are some methods to manually handle renders, type checking, and the like.
 
 #### `requestRender`
 
