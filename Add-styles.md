@@ -8,7 +8,7 @@ class MyCoolElement extends UpgradedElement {
         display: block;
       }
 
-      .fancy-element {
+      .cool-text {
         font-family: Comic Sans MS;
       }
     `
