@@ -35,4 +35,4 @@ You can access the id using the `element-id` attribute on the host.
 
 The internal method which compares your property type. Useful if you are doing computations or other manipulations involving a reflected property.
 
-**Use this method with caution for reflected properties.** You run the risk of an XSS attack. A future enhancement will provide a `sanitize` option which will ensure the value is safe.
+**Use this method with caution for reflected properties.** You run the risk of an XSS attack.
