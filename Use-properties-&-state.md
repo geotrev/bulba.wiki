@@ -1,4 +1,4 @@
-Properties are the internal state mechanism in UpgradedElement. Defining a property will always hook it into the render lifecycle, similar to how state works in React. Note that it's still possible to set your own properties in the constructor, and even create your own [custom render behavior] around them.
+Properties are the internal state mechanism in UpgradedElement. Defining a property will always hook it into the render lifecycle, similar to how state works in React. Note that it's still possible to set your own properties in the constructor, and even create your own [custom render behavior](https://github.com/geotrev/upgraded-element/wiki/Custom-properties) around them.
 
 Define your properties using the static `properties` getter. 
 
@@ -7,6 +7,7 @@ Each entry is the property name and its configuration object. Property names sho
 Here's a quick example:
 
 ```js
+const countTag = Symbol()
 class MyCoolElement extends UpgradedElement {
   static get properties() {
     return {
@@ -15,7 +16,7 @@ class MyCoolElement extends UpgradedElement {
         type: "number",
         reflected: true,
       },
-      countTag: {
+      [countTag]: {
         default: (this) => {
           const count = this.getAttribute("property-count")
           return `<div>There's ${count} properties</div>`
@@ -29,7 +30,13 @@ class MyCoolElement extends UpgradedElement {
   // ...
 }
 ```
-Here we've created two properties: `propertyCount` and `countTag`. Each demonstrates how you can enact simple dynamics with the configuration object. There are more, of course, but let's go one at a time.
+
+We've created two properties: 
+
+- `propertyCount`: a string property (public)
+- `countTag`: a symbol property (private)
+
+Each demonstrates how you can take advantage of simple features and define a configuration object.
 
 ## Property Configuration
 
@@ -43,7 +50,7 @@ Here are the available options:
 
 The default value for the property. 
 
-If you use a callback, it receives the `this` of your class (the HTML element itself). You're unable to access `this` from the static getters, so this is mainly a workaround. The function will be called during the ugprade stage and during any subsequent re-renders.
+If you use a callback, it receives just one argument: the `this` of your class (the HTML element itself). The function will be called during the upgrade stage and during any subsequent re-renders, thus giving `this` the correct value of your class instance.
 
 ### `type`
 
@@ -69,7 +76,7 @@ Here are some types you can define:
 **Type::** `Boolean`
 **Default:**: `false`
 
-If `true`, the property should reflect onto the host element as an attribute. The property name reflects in kebab-case. E.g., `myProp` becomes `my-prop`.
+If `true`, the property will reflect onto the host element as an attribute in kebab-case. E.g., `myCoolProp` becomes `my-cool-prop`.
 
 ### `safe`
 
