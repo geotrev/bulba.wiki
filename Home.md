@@ -2,7 +2,7 @@ If you're here to learn about UpgradedElement, you're in the right place!
 
 At its core, UpgradedElement simply creates [custom elements](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements), which can then be used in virtually any context so long as HTML (or some other abstraction of it, such as JSX) is available.
 
-As such, creating a new element is cheap and easy with UpgradedElement. You can do so by extending the base constructor, `UpgradedElement`.
+Creating a new element is cheap and easy. You can do so by extending the base constructor, `UpgradedElement`. No exports required!
 
 Once you've [installed](https://github.com/geotrev/upgraded-element/tree/master#install) the package, you can quickly spin up a custom element for yourself:
 
@@ -37,9 +37,8 @@ register("fancy-heading", FancyHeading)
 
 What's going on here?
 
-- You've upgraded a custom element using `UpgradedElement`
-- You created a `static` getter that returns a simple string with CSS
-- You written a simple view template containing a heading and a slot
+- You've defined an upgraded element instance with a view and css.
+- You’ve registered the element to the page.
 
 Import or link to your element file in your project or page and use it:
 
