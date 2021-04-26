@@ -28,6 +28,6 @@ Here's a quick reference for which methods and features are dependent on the nat
   - Also note if you override this method without super, no shadow root / styles / content will be rendered. :)
 - 🏳 `attributeChangedCallback`: `super` optional
   - Calls `elementAttributeChanged`
-- 🏳 `adoptedCallback` `super` required
+- 🏳 `adoptedCallback`: `super` recommended (for compatibility in future versions)
 - 🚨 `disconnectedCallback`: **`super` required**
   - Calls `elementWillUnmount`
