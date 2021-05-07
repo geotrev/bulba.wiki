@@ -50,7 +50,7 @@ Here are the available options:
 
 The default value for the property. 
 
-If you use a callback, it receives just one argument: the `this` of your class (the HTML element itself). The function will be called during the upgrade stage and during any subsequent re-renders, thus giving `this` the correct value of your class instance.
+If you use a callback, it receives just one argument: the `this` of your class (the HTML element itself). The function will be called only during the upgrade stage and NOT during subsequent re-renders.
 
 ### `type`
 
