@@ -17,8 +17,8 @@ class MyCoolElement extends UpgradedElement {
         reflected: true,
       },
       [countTag]: {
-        default: (this) => {
-          const count = this.getAttribute("property-count")
+        default: (elem) => {
+          const count = elem.getAttribute("property-count")
           return `<div>There's ${count} properties</div>`
         },
         type: "string",
@@ -36,7 +36,7 @@ We've created two properties:
 - `propertyCount`: a string property (public)
 - `countTag`: a symbol property (private)
 
-Each demonstrates how you can take advantage of simple features and define a configuration object.
+Use a symbol as your key to achieve a private, internal property.
 
 ## Property Configuration
 
