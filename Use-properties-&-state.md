@@ -96,4 +96,4 @@ Every time an upgraded property changes it will trigger the following steps (in 
 3. Re-render to reflect new property / attribute changes into the DOM
 4. `elementDidUpdate`
 
-See [lifecycle](https://github.com/geotrev/upgraded-element/wiki/Use-lifecycle-methods) methods for how you can hook into property changes to affect render state.
+See [lifecycle](https://github.com/geotrev/upgraded-element/wiki/lifecycle-methods) methods for how you can hook into property changes to affect render state.
