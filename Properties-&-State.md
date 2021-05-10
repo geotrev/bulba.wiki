@@ -46,11 +46,7 @@ Here are the available options:
 
 ### `default`
 
-**Type:** `String`, `Function`
-
-The default value for the property. 
-
-If you use a callback, it receives just one argument: the `this` of your class (the HTML element itself). The function will be called only during the upgrade stage and NOT during subsequent re-renders.
+> **Type:** `String`, `Function`<br/><br/>The default value for the property.<br/><br/>If you use a callback, it receives just one argument: the `this` of your class (the HTML element itself). The function will be called only during the upgrade stage and NOT during subsequent re-renders.
 
 ### `type`
 
