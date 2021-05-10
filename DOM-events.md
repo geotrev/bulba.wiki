@@ -1,4 +1,6 @@
-To add event listeners, it's like you would do in any ES6 class. First, bind the handler in your element's `constructor`, then call it.
+Event listeners in Upgraded Element aren't special. In fact, there is no custom hooks or bindings; it's just raw javascript. 
+
+First, bind the handler in your element's `constructor`.
 
 ```js
 constructor() {
@@ -6,7 +8,7 @@ constructor() {
 }
 ```
 
-Then you can register events using `addEventListener` (in `elementDidMount`, for example). Make sure you deregister the event listener (in `elementWillUnmount`, for example`).
+Then you can register events by querying the element and adding a new listener:
 
 ```js
 handleClick() {
@@ -14,6 +16,7 @@ handleClick() {
 }
 
 elementDidMount() {
+  // always wait to query until elementDidMount!
   this.button = this.shadowRoot.querySelector(".my-button")
   this.button.addEventListener("click", this.handleClick)
 }
@@ -23,4 +26,6 @@ elementWillUnmount() {
 }
 ```
 
-There are virtually no restraints as far as how to utilize DOM events. 
+Note that if you add any events, make sure you deregister it in `elementWillUnmount`.
+
+There are virtually no restraints as far as how to utilize DOM events.
