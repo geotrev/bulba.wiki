@@ -50,7 +50,7 @@ Here are the available options:
 
 ### `type`
 
-> **Type:** `String`<br/><br/>`type` should describe the data type for your property. Any time the property is set or changed, its type will be checked too. All primitive values are accepted.<br/><br/>Object shape / enum support TBD.<br/><br/>Here are some types you can define.<br/><br/>- `string`<br/><br/>- `number`<br/><br/>- `symbol`<br/><br/>- `object`<br/><br/>- `array`<br/><br/>- `function`<br/><br/>- `boolean`<br/><br/>- `bigint`
+> **Type:** `String`<br/><br/>`type` should describe the data type for your property. Any time the property is set or changed, its type will be checked too. All primitive values are accepted.<br/><br/>Object shape / enum support TBD.<br/><br/>Here are some types you can define.<br/><br/>- `string`<br/>- `number`<br/>- `symbol`<br/>- `object`<br/>- `array`<br/>- `function`<br/>- `boolean`<br/>- `bigint`
 
 ### `reflected`
 
