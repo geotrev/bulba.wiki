@@ -7,7 +7,8 @@ Each entry is the property name and its configuration object. Property names sho
 Here's a quick example:
 
 ```js
-const countTag = Symbol()
+const countHTML = Symbol()
+
 class MyCoolElement extends UpgradedElement {
   static get properties() {
     return {
@@ -16,7 +17,7 @@ class MyCoolElement extends UpgradedElement {
         type: "number",
         reflected: true,
       },
-      [countTag]: {
+      [countHTML]: {
         default: (elem) => {
           const count = elem.getAttribute("property-count")
           return `<div>There's ${count} properties</div>`
@@ -36,7 +37,7 @@ We've created two properties:
 - `propertyCount`: a string property (public)
 - `countTag`: a symbol property (private)
 
-Use a symbol as your key to achieve a private, internal property.
+Use a symbol as the key to direct external access.
 
 ## Property Configuration
 
