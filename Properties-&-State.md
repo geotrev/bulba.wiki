@@ -54,7 +54,7 @@ Here are the available options:
 
 ### `reflected`
 
-> **Type::** `Boolean`<br/>**Default:**: `false`<br/><br/>If `true`, the property will reflect onto the host element as an attribute in kebab-case. E.g., `myCoolProp` becomes `my-cool-prop`.
+> **Type:** `Boolean`<br/>**Default:** `false`<br/><br/>If `true`, the property will reflect onto the host element as an attribute in kebab-case. E.g., `myCoolProp` becomes `my-cool-prop`.
 
 ### `safe`
 
