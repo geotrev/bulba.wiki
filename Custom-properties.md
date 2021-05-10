@@ -1,4 +1,4 @@
-As mentioned in the [Use properties & state](https://github.com/geotrev/upgraded-element/wiki/properties-&-state) article, you can still use vanilla properties in the constructor/class. The only difference is such properties _will not_ affect render state in any way.
+As mentioned in the [properties & state](https://github.com/geotrev/upgraded-element/wiki/properties-&-state) article, you can still use vanilla properties in the constructor/class. The only difference is such properties _will not_ affect render state in any way.
 
 So what does that mean? Let's look at this example:
 
