@@ -1,4 +1,4 @@
-As mentioned in the [Use properties & state](https://github.com/geotrev/upgraded-element/wiki/Use-properties-&-state) article, you can still use vanilla properties in the constructor/class. The only difference is such properties _will not_ affect render state in any way.
+As mentioned in the [Use properties & state](https://github.com/geotrev/upgraded-element/wiki/properties-&-state) article, you can still use vanilla properties in the constructor/class. The only difference is such properties _will not_ affect render state in any way.
 
 So what does that mean? Let's look at this example:
 
@@ -102,7 +102,7 @@ class MyCoolElement extends UpgradedElement {
 }
 ```
 
-**NOTE:** `requestRender` is asynchronous. See [Use lifecycle methods](https://github.com/geotrev/upgraded-element/wiki/Use-lifecycle-methods) to learn how you can track render-state.
+**NOTE:** `requestRender` is asynchronous. See [Use lifecycle methods](https://github.com/geotrev/upgraded-element/wiki/lifecycle-methods) to learn how you can track render-state.
 
 This is very verbose and probably not how you want to write a custom property yourself. But here, that's the point: it's an escape hatch that you can use if the current tooling doesn't quite fit your use-case. 
 
