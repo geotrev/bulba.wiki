@@ -33,4 +33,4 @@ class MyCoolElement extends UpgradedElement {
 }
 ```
 
-[Learn more about using properties.](https://github.com/geotrev/upgraded-element/wiki/Use-properties-&-state)
+[Learn more about using properties.](https://github.com/geotrev/upgraded-element/wiki/properties-&-state)
