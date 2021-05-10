@@ -50,36 +50,15 @@ Here are the available options:
 
 ### `type`
 
-**Type:** `String`
-
-`type` should describe the data type for your property. Any time the property is set or changed, its type will be checked too. All primitive values are accepted. 
-
-Object shape / enum support TBD. 
-
-Here are some types you can define:
-
-- `string`
-- `number`
-- `symbol`
-- `object`
-- `array`
-- `function`
-- `boolean`
-- `bigint`
+> **Type:** `String`<br/><br/>`type` should describe the data type for your property. Any time the property is set or changed, its type will be checked too. All primitive values are accepted.<br/><br/>Object shape / enum support TBD.<br/><br/>Here are some types you can define.<br/><br/>- `string`<br/><br/>- `number`<br/><br/>- `symbol`<br/><br/>- `object`<br/><br/>- `array`<br/><br/>- `function`<br/><br/>- `boolean`<br/><br/>- `bigint`
 
 ### `reflected`
 
-**Type::** `Boolean`
-**Default:**: `false`
-
-If `true`, the property will reflect onto the host element as an attribute in kebab-case. E.g., `myCoolProp` becomes `my-cool-prop`.
+> **Type::** `Boolean`<br/>**Default:**: `false`<br/><br/>If `true`, the property will reflect onto the host element as an attribute in kebab-case. E.g., `myCoolProp` becomes `my-cool-prop`.
 
 ### `safe`
 
-**Type:** `Boolean`
-**Default:** `false`
-
-If you're using a string as the property value, this will tell UpgradedElement to sanitize it and replace unsafe special characters with [HTML-safe values](https://www.w3schools.com/html/html_entities.asp).
+> **Type:** `Boolean`<br/>**Default:** `false`<br/><br/>If you're using a string as the property value, this will tell UpgradedElement to sanitize it and replace unsafe special characters with [HTML-safe values](https://www.w3schools.com/html/html_entities.asp).
 
 ## Updating a Property
 
