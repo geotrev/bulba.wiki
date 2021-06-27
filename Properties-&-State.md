@@ -1,4 +1,4 @@
-Properties are the internal state mechanism in UpgradedElement. Defining a property will always hook it into the render lifecycle, similar to how state works in React. Note that it's still possible to set your own properties in the constructor, and even create your own [custom render behavior](https://github.com/geotrev/upgraded-element/wiki/Custom-properties) around them.
+Properties are the internal state mechanism in Rotom. Defining a property will always hook it into the render lifecycle, similar to how state works in React. Note that it's still possible to set your own properties in the constructor, and even create your own [custom render behavior](https://github.com/geotrev/rotom/wiki/Custom-properties) around them.
 
 Define your properties using the static `properties` getter. 
 
@@ -9,7 +9,7 @@ Here's a quick example:
 ```js
 const countHTML = Symbol()
 
-class MyCoolElement extends UpgradedElement {
+class MyCoolElement extends Rotom {
   static get properties() {
     return {
       propertyCount: {
@@ -59,11 +59,11 @@ Here are the available options:
 
 ### `safe`
 
-> **Type:** `Boolean`<br/>**Default:** `false`<br/><br/>If you're using a string as the property value, this will tell UpgradedElement to sanitize it and replace unsafe special characters with [HTML-safe values](https://www.w3schools.com/html/html_entities.asp).
+> **Type:** `Boolean`<br/>**Default:** `false`<br/><br/>If you're using a string as the property value, this will tell Rotom to sanitize it and replace unsafe special characters with [HTML-safe values](https://www.w3schools.com/html/html_entities.asp).
 
 ## Updating a Property
 
-A property in UpgradedElement is like any instance property on a JavaScript class. The difference is that it will be upgraded by default to hook into the render lifecycle.
+A property in Rotom is like any instance property on a JavaScript class. The difference is that it will be upgraded by default to hook into the render lifecycle.
 
 Every time an upgraded property changes it will trigger the following steps (in order):
 
@@ -72,4 +72,4 @@ Every time an upgraded property changes it will trigger the following steps (in 
 3. Re-render to reflect new property / attribute changes into the DOM
 4. `elementDidUpdate`
 
-See [lifecycle](https://github.com/geotrev/upgraded-element/wiki/lifecycle-methods) methods for how you can hook into property changes to affect render state.
+See [lifecycle](https://github.com/geotrev/rotom/wiki/lifecycle-methods) methods for how you can hook into property changes to affect render state.
