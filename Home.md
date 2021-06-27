@@ -37,7 +37,7 @@ register("fancy-heading", FancyHeading)
 
 What's going on here?
 
-- You've defined an upgraded element instance with a view and css.
+- You've defined an rotom element instance with a view and css.
 - You’ve registered the element to the page.
 
 Import or link to your element file in your project or page and use it:
