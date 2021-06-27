@@ -1,9 +1,9 @@
-As mentioned in the [properties & state](https://github.com/geotrev/upgraded-element/wiki/properties-&-state) article, you can still use vanilla properties in the constructor/class. The only difference is such properties _will not_ affect render state in any way.
+As mentioned in the [properties & state](https://github.com/geotrev/rotom/wiki/properties-&-state) article, you can still use vanilla properties in the constructor/class. The only difference is such properties _will not_ affect render state in any way.
 
 So what does that mean? Let's look at this example:
 
 ```js
-class MyCoolElement extends UpgradedElement {
+class MyCoolElement extends Rotom {
   constructor() {
     super()
     this._isOpen = false
@@ -24,12 +24,12 @@ class MyCoolElement extends UpgradedElement {
 }
 ```
 
-Here, we have the `_isOpen` property, which is paired with `get`/`set` accessors. In this scenario, _you_ control the outcome of your property. It's effectively invisible to UpgradedElement and all its features.
+Here, we have the `_isOpen` property, which is paired with `get`/`set` accessors. In this scenario, _you_ control the outcome of your property. It's effectively invisible to Rotom and all its features.
 
 If you were to then add `isOpen` to the `properties` getter, what do you think happens?
 
 ```js
-class MyCoolElement extends UpgradedElement {
+class MyCoolElement extends Rotom {
   static get properties() {
     return {
       isOpen: {
@@ -55,22 +55,22 @@ class MyCoolElement extends UpgradedElement {
 }
 ```
 
-Well, nothing happens, actually! The `properties` definition is completely ignored. In this case, you've "opted out" of the upgrade feature the moment you wrote either a setter or a getter.
+Well, nothing happens, actually! The `properties` definition is completely ignored. In this case, you've "opted out" of a property upgrade the moment you wrote either a setter or a getter.
 
-Luckily, you can still use those upgrade features directly.
+Luckily, you can still use the features powering upgraded properties directly.
 
 ---
 
-UpgradedElement comes with a [handful of methods](https://github.com/geotrev/upgraded-element/wiki/Internal-methods) to manually control things like rendering. You can even manually call lifecycle hooks, too.
+Rotom comes with a [handful of methods](https://github.com/geotrev/rotom/wiki/Internal-methods) to manually control things like rendering. You can even manually call lifecycle hooks, too.
 
-To start, let's try to mimic the behavior of UpgradedElement's render lifecycle while using a custom property with accessors. We'll borrow the previous `isOpen` example as a base:
+To start, let's try to mimic the behavior of Rotom's render lifecycle while using a custom property with accessors. We'll borrow the previous `isOpen` example as a base:
 
 ```js
 const Types = {
   isOpen: 'boolean'
 }
 
-class MyCoolElement extends UpgradedElement {
+class MyCoolElement extends Rotom {
   // ...
 
   set isOpen(value) {
@@ -102,7 +102,7 @@ class MyCoolElement extends UpgradedElement {
 }
 ```
 
-**NOTE:** `requestRender` is asynchronous. See [Use lifecycle methods](https://github.com/geotrev/upgraded-element/wiki/lifecycle-methods) to learn how you can track render-state.
+**NOTE:** `requestRender` is asynchronous. See [Use lifecycle methods](https://github.com/geotrev/rotom/wiki/lifecycle-methods) to learn how you can track render-state.
 
 This is very verbose and probably not how you want to write a custom property yourself. But here, that's the point: it's an escape hatch that you can use if the current tooling doesn't quite fit your use-case. 
 
