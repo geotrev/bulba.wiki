@@ -3,7 +3,7 @@ To render a view, you only need to provide a string (or template string) and ret
 Here's a simple example:
 
 ```js
-class MyCoolElement extends UpgradedElement {
+class MyCoolElement extends Rotom {
   // ...
 
   render() {
@@ -12,12 +12,12 @@ class MyCoolElement extends UpgradedElement {
 }
 ```
 
-Since UpgradedElement is state-driven, the string can be decorated using things like properties and other external data. That way if those values change, the component will re-render with the new value automatically.
+Since Rotom is state-driven, the string can be decorated using things like properties and other external data. That way if those values change, the component will re-render with the new value automatically.
 
 Here's an example of that:
 
 ```js
-class MyCoolElement extends UpgradedElement {
+class MyCoolElement extends Rotom {
   static get properties() {
     return {
       country: {
@@ -33,4 +33,4 @@ class MyCoolElement extends UpgradedElement {
 }
 ```
 
-[Learn more about using properties.](https://github.com/geotrev/upgraded-element/wiki/properties-&-state)
+[Learn more about using properties.](https://github.com/geotrev/rotom/wiki/properties-&-state)
