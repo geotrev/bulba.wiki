@@ -1,4 +1,4 @@
-Event listeners in Upgraded Element aren't special. In fact, there is no custom hooks or bindings; it's just raw javascript. 
+Event listeners are vanilla javascript in Rotom. Simply bind the class method and attach it to a page object.
 
 First, bind the handler in your element's `constructor`.
 
