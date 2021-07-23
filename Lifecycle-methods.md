@@ -4,17 +4,17 @@ If you do choose to use the native callbacks directly, there is [one caveat](#us
 
 ## Methods
 
-- `elementDidConnect`: Called at the beginning of `connectedCallback`, when the element has been attached to the DOM, but before the shadow root's HTML/styles have been rendered. Ideal for initializing any internal properties or data that need to be ready before the first render.
+- `onConnect`: Called at the beginning of `connectedCallback`, when the element has been attached to the DOM, but before the shadow root's HTML/styles have been rendered. Ideal for initializing any internal properties or data that need to be ready before the first render.
 
-- `elementDidMount`: Called at the end of `connectedCallback`, once the shadow root / DOM is ready. Ideal for registering DOM events or performing other DOM-sensitive actions. Note that this **does not guarantee** child shadow roots are rendered.
+- `onMount`: Called at the end of `connectedCallback`, once the shadow root / DOM is ready. Ideal for registering DOM events or performing other DOM-sensitive actions. Note that this **does not guarantee** child shadow roots are rendered.
 
-- `elementDidUpdate`: Called on each render after `elementDidMount`. This includes: when an upgraded property has been set or `requestRender` was called.
+- `onMount`: Called on each render after `elementDidMount`. This includes: when an upgraded property has been set or `requestRender` was called.
 
-- `elementPropertyChanged(name, oldValue, newValue)`: Called each time a property gets changed. Provides the property name (as a string), the old value, and the new value. If the old value matches the new value, this method is not triggered. Create a [custom property](https://github.com/geotrev/rotom/wiki/custom-properties) to customize this behavior.
+- `onPropertyChange(name, oldValue, newValue)`: Called each time a property gets changed. Provides the property name (as a string), the old value, and the new value. If the old value matches the new value, this method is not triggered. Create a [custom property](https://github.com/geotrev/rotom/wiki/custom-properties) to customize this behavior.
 
-- `elementAttributeChanged(name, oldValue, newValue)`: Called each time an attribute is changed. If the old value matches the new value, this method is not triggered. Set `attributeChangedCallback` directly to customize this behavior.
+- `onAttributeChange(name, oldValue, newValue)`: Called each time an attribute is changed. If the old value matches the new value, this method is not triggered. Set `attributeChangedCallback` directly to customize this behavior.
 
-- `elementWillUnmount`: Called by `disconnectedCallback`, right before the element's virtual DOM tree is cleaned up. Ideal for unregistering event listeners, timers, or the like.
+- `onUnmount`: Called by `disconnectedCallback`, right before the element's virtual DOM tree is cleaned up. Ideal for unregistering event listeners, timers, or the like.
 
 ## Using Custom Element Lifecycle Callbacks
 
@@ -23,11 +23,11 @@ Rotom piggybacks off the native lifecycle callbacks, which means if you use them
 Here's a quick reference for which methods and features are dependent on the native callbacks:
 
 - 🚨 `connectedCallback`: **`super` required**
-  - Calls `elementDidConnect`
-  - Calls `elementDidMount`
+  - Calls `onConnect`
+  - Calls `onMount`
   - Also note if you override this method without super, no shadow root / styles / content will be rendered. :)
 - 🏳 `attributeChangedCallback`: `super` optional
-  - Calls `elementAttributeChanged`
+  - Calls `onAttributeChange`
 - 🏳 `adoptedCallback`: `super` recommended (for compatibility in future versions)
 - 🚨 `disconnectedCallback`: **`super` required**
-  - Calls `elementWillUnmount`
+  - Calls `onUnmount`
