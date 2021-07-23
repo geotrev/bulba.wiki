@@ -15,13 +15,13 @@ handleClick() {
   // bound handler
 }
 
-elementDidMount() {
+onMount() {
   // always wait to query until elementDidMount!
   this.button = this.shadowRoot.querySelector(".my-button")
   this.button.addEventListener("click", this.handleClick)
 }
 
-elementWillUnmount() {
+onUnmount() {
   this.button.removeEventListener("click", this.handleClick)
 }
 ```
