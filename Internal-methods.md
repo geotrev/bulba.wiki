@@ -39,4 +39,4 @@ The internal method which compares your property type. Useful if you are doing c
 
 ---
 
-In addition to the above, all [lifecycle methods](https://github.com/geotrev/rotom/wiki/Use-lifecycle-methods) are available to be called manually, if necessary.
+In addition to the above, all [lifecycle methods](https://github.com/geotrev/rotom/wiki/lifecycle-methods) are available to be called manually, if necessary.
