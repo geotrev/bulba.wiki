@@ -7,7 +7,7 @@ Manually schedules an asynchronous render.
 To track the results of the manual render, you can set an internal property and check its value via `elementDidUpdate` like so:
 
 ```js
-elementDidUpdate() {
+onUpdate() {
   if (this._renderRequested) {
     // Set tracker to false to prevent unrelated renders
     // from reaching this block by accident
