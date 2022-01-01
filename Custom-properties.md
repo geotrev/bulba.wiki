@@ -59,13 +59,13 @@ class MyCoolElement extends Rotom {
 }
 ```
 
-Well, nothing happens, actually! The `properties` definition is completely ignored. In this case, you've "opted out" of a property upgrade the moment you wrote either a setter or a getter.
+Well, nothing happens, actually! The `properties` definition is completely ignored. In this case, you've "opted out" of a property upgrade the moment you wrote either a setter or getter.
 
 Luckily, you can still use the features powering upgraded properties directly.
 
 ---
 
-Rotom comes with a [handful of methods](https://github.com/geotrev/rotom/wiki/Internal-methods) to manually control things like rendering. You can even manually call lifecycle hooks, too.
+Rotom comes with a [handful of methods](https://github.com/geotrev/rotom/wiki/Methods-&-Utilities) to manually control things like rendering. You can even manually call lifecycle hooks, too.
 
 To start, let's try to mimic the behavior of Rotom's render lifecycle while using a custom property with accessors. We'll borrow the previous `isOpen` example as a base:
 
@@ -108,7 +108,7 @@ class MyCoolElement extends Rotom {
 }
 ```
 
-**NOTE:** `requestRender` is asynchronous. See [Use lifecycle methods](https://github.com/geotrev/rotom/wiki/lifecycle-methods) to learn how you can track render-state.
+**NOTE:** `requestRender` is asynchronous. See [Use lifecycle methods](https://github.com/geotrev/rotom/wiki/lifecycle-methods) to learn how you can track render state.
 
 This is very verbose and probably not how you want to write a custom property yourself. But here, that's the point: it's an escape hatch that you can use if the current tooling doesn't quite fit your use-case. 
 
