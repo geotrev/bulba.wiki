@@ -52,4 +52,10 @@ Import or link to your element file in your project or page and use it:
 
 That's it! Remember: at the end of the day, Rotom is a _thin_ wrapper around `HTMLElement` that enhances your custom element capabilities.
 
+---
+
+Rotom also exports a helper function called [`validateType`](https://github.com/geotrev/rotom/wiki/Methods-&-Utilities#validatetypethisarg-propertyname-value-expectedtype-named-export) to type-check your properties when using custom accessors in your component class.
+
+---
+
 Check out the sidebar to the right to learn about using even more about the tools at your disposal with this base class. 👉
