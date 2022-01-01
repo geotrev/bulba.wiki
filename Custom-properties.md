@@ -83,7 +83,7 @@ class MyCoolElement extends Rotom {
     if (value === this.isOpen) return
 
     // Validate the type is correct
-    this.validateType("isOpen", value, Types.isOpen)
+    this.validateType(this, "isOpen", value, Types.isOpen)
 
     // Store the old value before we set the new one
     const oldValue = this.isOpen
