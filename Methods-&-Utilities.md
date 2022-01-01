@@ -25,6 +25,8 @@ someCallbackMethod() {
 }
 ```
 
+Note that `requestRender` triggers an asynchronous render event and won't have resolved immediately.
+
 ## `elementId` (instance property)
 
 This is an internal accessor that returns a unique identifier. E.g., `252u296xs51k7p6ph6v`.
