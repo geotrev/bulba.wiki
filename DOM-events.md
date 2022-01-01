@@ -1,6 +1,6 @@
-Event listeners are vanilla javascript in Rotom. Simply bind the class method and attach it to a page object.
+Event listeners are vanilla javascript in Rotom. Bind the handler and create an event listener normally.
 
-First, bind the handler in your element's `constructor`.
+First, bind the handler (either in the constructor or in `onMount`).
 
 ```js
 constructor() {
@@ -8,15 +8,15 @@ constructor() {
 }
 ```
 
-Then you can register events by querying the element and adding a new listener:
+Then you can register events by querying the element and adding a new listener. **Always wait to query** until `onMount`, as no nodes will have rendered until then.
 
 ```js
 handleClick() {
-  // bound handler
+  // ...
 }
 
+// always wait to query until onMount
 onMount() {
-  // always wait to query until elementDidMount!
   this.button = this.shadowRoot.querySelector(".my-button")
   this.button.addEventListener("click", this.handleClick)
 }
@@ -26,6 +26,6 @@ onUnmount() {
 }
 ```
 
-Note that if you add any events, make sure you deregister it in `elementWillUnmount`.
+Note that if you add any events, make sure you deregister it in `onUnmount`.
 
 There are virtually no restraints as far as how to utilize DOM events.
