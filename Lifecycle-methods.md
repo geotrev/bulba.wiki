@@ -8,13 +8,13 @@ If you do choose to use the native callbacks directly, there is [one caveat](#us
 
 - `onMount`: Called at the end of `connectedCallback`, once the shadow root / DOM is ready. Ideal for registering DOM events or performing other DOM-sensitive actions. Note that this **does not guarantee** child shadow roots are rendered.
 
-- `onMount`: Called on each render after `elementDidMount`. This includes: when an upgraded property has been set or `requestRender` was called.
+- `onUpdate`: Called on each render after `elementDidMount`. This includes: when a property updates or `requestRender` is called.
 
 - `onPropertyChange(name, oldValue, newValue)`: Called each time a property gets changed. Provides the property name (as a string), the old value, and the new value. If the old value matches the new value, this method is not triggered. Create a [custom property](https://github.com/geotrev/rotom/wiki/custom-properties) to customize this behavior.
 
 - `onAttributeChange(name, oldValue, newValue)`: Called each time an attribute is changed. If the old value matches the new value, this method is not triggered. Set `attributeChangedCallback` directly to customize this behavior.
 
-- `onUnmount`: Called by `disconnectedCallback`, right before the element's virtual DOM tree is cleaned up. Ideal for unregistering event listeners, timers, or the like.
+- `onUnmount`: Called by `disconnectedCallback`, right before the element's virtual DOM tree is deleted. Ideal for unregistering event listeners, timers, or the like.
 
 ## Using Custom Element Lifecycle Callbacks
 
