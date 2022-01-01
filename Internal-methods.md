@@ -1,6 +1,6 @@
 Because not all technical designs in the wild can service every use-case, here are some methods to manually handle renders, type checking, and the like.
 
-#### `requestRender`
+## `requestRender`
 
 Manually schedules an asynchronous render.
 
@@ -25,17 +25,19 @@ someCallbackMethod() {
 }
 ```
 
-#### `elementId`
+## `elementId`
 
 This is an internal accessor that returns a unique identifier. E.g., `252u296xs51k7p6ph6v`.
 
 You can access the id using the `element-id` attribute on the host.
 
-#### `validateType(propertyName, value, type)`
+## `validateType(propertyName, value, type)` DEPRECATED
 
-The internal method which compares your property type. Useful if you are doing computations or other manipulations involving a reflected property.
+_UPDATED: This is no longer an internal method. Use the `validateType` function exported by the package._
 
-**Use this method with caution for reflected properties.** You run the risk of an XSS attack. Be sure to sanitize the value first.
+Compares your property type. Useful if you are doing computations or other manipulations involving a reflected property.
+
+**Use this method with caution for reflected properties.** You run the risk of XSS vulnerabilities. Be sure to sanitize the value first.
 
 ---
 
