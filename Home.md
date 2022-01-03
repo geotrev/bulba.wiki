@@ -7,9 +7,9 @@ Creating a new element is cheap and easy. You can do so by extending the base co
 Once you've [installed](https://github.com/geotrev/rotom/tree/master#install) the package, you can quickly spin up a custom element for yourself:
 
 ```js
-import { Rotom, register } from "rotom"
+import { RotomElement, register } from "rotom"
 
-class FancyHeading extends Rotom {
+class FancyHeading extends RotomElement{
   static get styles() {
     return `
       :host {
