@@ -10,19 +10,6 @@ Once you've [installed](https://github.com/geotrev/rotom/tree/master#install) th
 import { RotomElement, register } from "rotom"
 
 class FancyHeading extends RotomElement {
-  static get styles() {
-    return `
-      :host {
-        display: inline-block;
-      }
-
-      .is-fancy {
-        font-family: Baskerville; 
-        color: fuchsia; 
-      }
-    `
-  }
-
   render() {
     return `
       <h2 class='is-fancy'>
@@ -37,7 +24,7 @@ register("fancy-heading", FancyHeading)
 
 What's going on here?
 
-- You've defined an rotom element instance with a view and css.
+- You've defined an `RotomElement` component with a view.
 - You’ve registered the element to the page.
 
 Import or link to your element file in your project or page and use it:
