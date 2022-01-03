@@ -3,7 +3,7 @@ To render a view, you only need to provide a string (or template string) and ret
 Here's a simple example:
 
 ```js
-class MyCoolElement extends Rotom {
+class MyCoolElement extends RotomElement {
   // ...
 
   render() {
@@ -17,7 +17,7 @@ Since Rotom is state-driven, the string can be decorated using things like prope
 Here's an example of that:
 
 ```js
-class MyCoolElement extends Rotom {
+class MyCoolElement extends RotomElement {
   static get properties() {
     return {
       country: {
