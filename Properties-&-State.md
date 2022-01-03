@@ -9,7 +9,7 @@ Here's a quick example:
 ```js
 const countHTML = Symbol()
 
-class MyCoolElement extends Rotom {
+class MyCoolElement extends RotomElement {
   static get properties() {
     return {
       propertyCount: {
