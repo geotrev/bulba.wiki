@@ -1,7 +1,7 @@
 Use the static `styles` getter and return your stylesheet as a string:
 
 ```js
-class MyCoolElement extends Rotom {
+class MyCoolElement extends RotomElement {
   static get styles() {
     return `
       :host {
