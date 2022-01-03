@@ -3,9 +3,9 @@ As mentioned in the [properties & state](https://github.com/geotrev/rotom/wiki/p
 So what does that mean? Let's look at this example:
 
 ```js
-import { register, Rotom } from "rotom"
+import { register, RotomElement } from "rotom"
 
-class MyCoolElement extends Rotom {
+class MyCoolElement extends RotomElement {
   constructor() {
     super()
     this._isOpen = false
@@ -31,9 +31,9 @@ Here, we have the `_isOpen` property, which is paired with `get`/`set` accessors
 If you were to then add `isOpen` to the `properties` getter, what do you think happens?
 
 ```js
-import { register, Rotom } from "rotom"
+import { register, RotomElement } from "rotom"
 
-class MyCoolElement extends Rotom {
+class MyCoolElement extends RotomElement {
   static get properties() {
     return {
       isOpen: {
@@ -70,13 +70,13 @@ Rotom comes with a [handful of methods](https://github.com/geotrev/rotom/wiki/Me
 To start, let's try to mimic the behavior of Rotom's render lifecycle while using a custom property with accessors. We'll borrow the previous `isOpen` example as a base:
 
 ```js
-import { validateType, Rotom, register } from "rotom"
+import { validateType, RotomElement , register } from "rotom"
 
 const Types = {
   isOpen: 'boolean'
 }
 
-class MyCoolElement extends Rotom {
+class MyCoolElement extends RotomElement {
   // ...
 
   set isOpen(value) {
