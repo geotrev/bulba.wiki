@@ -26,7 +26,7 @@ register("first-component", FirstComponent)
 
 Both template literals (untagged) and regular strings are valid.
 
-### Snabbdom JSX View
+## Snabbdom JSX View
 
 Using Rotom with JSX requires additional configuration.
 
