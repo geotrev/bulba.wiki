@@ -30,7 +30,7 @@ Both template literals (untagged) and regular strings are valid.
 
 Using Rotom with JSX requires additional configuration.
 
-In this mode, JSX is written with [`snabbdom`](https://github.com/snabbdom/snabbdom), so the below instructions follow [their recommendations](https://github.com/snabbdom/snabbdom#jsx) on setup.
+In this mode, JSX is written with [Snabbdom](https://github.com/snabbdom/snabbdom), so the below instructions follow [their recommendations](https://github.com/snabbdom/snabbdom#jsx) on setup.
 
 First, install a few additional dependencies:
 
