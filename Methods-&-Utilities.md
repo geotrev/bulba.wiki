@@ -4,7 +4,7 @@ Because not all technical designs in the wild can service every use-case, here a
 
 Manually schedules an asynchronous render.
 
-To track the results of the manual render, you can set an internal property and check its value via `elementDidUpdate` like so:
+To track the results of the manual render, you can set an internal property and check its value via `onUpdate` like so:
 
 ```js
 onUpdate() {
@@ -29,7 +29,7 @@ someCallbackMethod() {
 
 This is an internal accessor that returns a unique identifier. E.g., `252u296xs51k7p6ph6v`.
 
-You can access the id using the `element-id` attribute on the host.
+You can access the id using the `rotom-id` attribute on the host.
 
 ## `validateType(thisArg, propertyName, value, expectedType)` (named export)
 
