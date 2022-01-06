@@ -67,10 +67,10 @@ A property in Rotom is like any instance property on a JavaScript class. The dif
 
 Every time an upgraded property changes it will trigger the following steps (in order):
 
-1. `elementPropertyChanged`
-2. `elementAttributeChanged`, if reflected
+1. `onPropertyChange`
+2. `onAttributeChange`, if reflected
 3. Re-render to reflect new property / attribute changes into the DOM
-4. `elementDidUpdate`
+4. `onUpdate`
 
 See [lifecycle](https://github.com/geotrev/rotom/wiki/lifecycle-methods) methods for how you can hook into property changes to affect render state.
 
