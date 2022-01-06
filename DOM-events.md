@@ -28,4 +28,6 @@ onUnmount() {
 
 Note that if you add any events, make sure you deregister it in `onUnmount`.
 
-There are virtually no restraints as far as how to utilize DOM events.
+---
+
+If you're using JSX, then event handlers can be bound directly in JSX via the `on` property. See [Snabbdom's documentation](https://github.com/snabbdom/snabbdom#the-eventlisteners-module) for more.
