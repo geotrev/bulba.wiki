@@ -73,3 +73,7 @@ Every time an upgraded property changes it will trigger the following steps (in 
 4. `elementDidUpdate`
 
 See [lifecycle](https://github.com/geotrev/rotom/wiki/lifecycle-methods) methods for how you can hook into property changes to affect render state.
+
+## Debugging
+
+The development (unminified) build of Rotom will include component property type validation. This feature is omitted in the production build.
