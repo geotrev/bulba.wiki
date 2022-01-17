@@ -15,6 +15,15 @@ Read about Snabbdom's [JSX syntax](https://github.com/snabbdom/snabbdom#modules-
 <div className="container" />
 ```
 
+## Lifecycle hooks
+
+```jsx
+// Vanilla Snabbdom
+<div hook={{ destroy: () => {} }} /> 
+// Rotom
+<div hook-destroy={() => {}} />
+```
+
 ## Dataset
 
 ```jsx
