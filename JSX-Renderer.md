@@ -39,5 +39,5 @@ Read about Snabbdom's [JSX syntax](https://github.com/snabbdom/snabbdom#modules-
 // Vanilla Snabbdom
 <button attrs={{"aria-labelledby": "foobar" }}>Click me</button> 
 // Rotom
-<button aria-labelledby={"foobar"}>Click me</button> 
+<button aria-labelledby="foobar">Click me</button> 
 ```
