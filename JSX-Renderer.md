@@ -15,7 +15,7 @@ Read about Snabbdom's [JSX syntax](https://github.com/snabbdom/snabbdom#modules-
 <div className="container" />
 ```
 
-## Lifecycle hooks
+## Lifecycle Hooks
 
 ```jsx
 // Vanilla Snabbdom
