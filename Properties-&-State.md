@@ -55,7 +55,7 @@ Here are the available options:
 
 ### `reflected`
 
-> **Type:** `Boolean`<br/>**Default:** `false`<br/><br/>If `true`, the property will reflect onto the host element as an attribute in kebab-case. E.g., `myCoolProp` becomes `my-cool-prop`.
+> **Type:** `Boolean`<br/>**Default:** `false`<br/><br/>If `true`, the property will reflect onto the host element as an attribute in kebab-case. E.g., `myCoolProp` becomes `my-cool-prop`.<br/><br/>Worth noting is that reflected properties have a two-way relationship with their attribute. That's to say, if you update the attribute, the property will receive the value and re-render your component. The only time this isn't true is if you set your property to `undefined`. Then, you need to set the property back to a non-`undefined` value to see an attribute value reflect into the property."
 
 ### `safe`
 
