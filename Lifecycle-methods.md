@@ -4,7 +4,7 @@ If you do choose to use the native callbacks directly, there is [one caveat](#us
 
 ## Methods
 
-- `onConnect`: Called at the beginning of `connectedCallback`, when the element has been attached to the DOM, but before the shadow root's HTML/styles have been rendered. Ideal for initializing any internal properties or data that need to be ready before the first render.
+- `onConnect`: Called at the beginning of `connectedCallback`, when the element has been attached to the DOM, properties have been upgraded (attributes and values available), but before the shadow root's HTML/styles have been rendered. Ideal for initializing any internal data, events, and/or kicking off async ajax requests.
 
 - `onMount`: Called at the end of `connectedCallback`, once the shadow root / DOM is ready. Ideal for registering DOM events or performing other DOM-sensitive actions. Note that this **does not guarantee** child shadow roots are rendered.
 
