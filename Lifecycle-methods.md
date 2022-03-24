@@ -1,4 +1,4 @@
-Rotom provides a thin wrapper around the native [custom element lifecycles](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#Using_the_lifecycle_callbacks). The purpose of these is to add more fidelity to the render lifecycle.
+Bulba provides a thin wrapper around the native [custom element lifecycles](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#Using_the_lifecycle_callbacks). The purpose of these is to add more fidelity to the render lifecycle.
 
 If you do choose to use the native callbacks directly, there is [one caveat](#using-custom-element-lifecycle-callbacks).
 
@@ -10,7 +10,7 @@ If you do choose to use the native callbacks directly, there is [one caveat](#us
 
 - `onUpdate`: Called on each render after `onMount`. This includes: when a property updates or `requestRender` is called.
 
-- `onPropertyChange(name, oldValue, newValue)`: Called each time a property gets changed. Provides the property name (as a string), the old value, and the new value. If the old value matches the new value, this method is not triggered. Create a [custom property](https://github.com/geotrev/rotom/wiki/custom-properties) to customize this behavior.
+- `onPropertyChange(name, oldValue, newValue)`: Called each time a property gets changed. Provides the property name (as a string), the old value, and the new value. If the old value matches the new value, this method is not triggered. Create a [custom property](https://github.com/geotrev/bulba/wiki/custom-properties) to customize this behavior.
 
 - `onAttributeChange(name, oldValue, newValue)`: Called each time an attribute is changed. If the old value matches the new value, this method is not triggered. Set `attributeChangedCallback` with directly to customize this behavior.
 
@@ -18,7 +18,7 @@ If you do choose to use the native callbacks directly, there is [one caveat](#us
 
 ## Using Custom Element Lifecycle Callbacks
 
-Rotom piggybacks off the native lifecycle callbacks, which means if you use them, you should also call `super` to get the custom logic added by the base class. **This is especially true of `connectedCallback` and `disconnectedCallback`, which triggers the initial render and DOM cleanup steps, respectively.**
+Bulba piggybacks off the native lifecycle callbacks, which means if you use them, you should also call `super` to get the custom logic added by the base class. **This is especially true of `connectedCallback` and `disconnectedCallback`, which triggers the initial render and DOM cleanup steps, respectively.**
 
 Here's a quick reference for which methods and features are dependent on the native callbacks:
 

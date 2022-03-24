@@ -1,21 +1,16 @@
-Writing a view in Rotom can be done with either HTML strings or Snabbdom JSX.
+Writing a view in Bulba can be done with either HTML strings or Snabbdom JSX.
 
 ## String View
 
-This is the default configuration and easiest way to use Rotom. It enables you to write HTML in your components as string templates.
+This is the default configuration and easiest way to use Bulba. It enables you to write HTML in your components as string templates.
 
-First, install `omdomdom` as an additional dependency:
-
-```sh
-npm i omdomdom
-```
-
-Then write your component:
+Simple example:
 
 ```js
-import { RotomElement, register } from "rotom"
+import { BulbaElement, register } from "@bulba/element"
+import { Renderer } from "@bulba/template"
 
-class FirstComponent extends RotomElement {
+class FirstComponent extends BulbaElement(Renderer) {
   render() {
     return `<p>What a cool component</p>`
   }
@@ -28,29 +23,31 @@ Both template literals (untagged) and regular strings are valid.
 
 ## Snabbdom JSX View
 
-Using Rotom with JSX requires additional configuration.
+In this mode, JSX is written with [Snabbdom](https://github.com/snabbdom/snabbdom).
 
-In this mode, JSX is written with [Snabbdom](https://github.com/snabbdom/snabbdom), so the below instructions follow [their recommendations](https://github.com/snabbdom/snabbdom#jsx) on setup.
-
-First, install a few additional dependencies:
+First, you'll need an extra plugin:
 
 ```sh
-$ npm i snabbdom @babel/plugin-transform-react-jsx
+$ npm i @babel/plugin-transform-react-jsx
 ```
 
-When importing `rotom`, specify `'rotom/jsx'` as the import path, and import the jsx pragma from `snabbdom`:
+Refer to [Snabbdom's instructions](https://github.com/snabbdom/snabbdom#jsx) for adding this to your config.
+
+You might also need to use a babel plugin for your build tool (e.g., `@rollup/plugin-babel` in Rollup or `babel-loader` for Webpack.).
+
+Finally, write your component:
 
 ```js
-import { RotomElement, register } from "rotom/jsx"
-import { jsx } from "snabbdom"
+import { BulbaElement, register } from "@bulba/element"
+import { Renderer, jsx, Fragment } from "@bulba/jsx"
 
-class FirstComponent extends RotomElement {
+class FirstComponent extends BulbaElement(Renderer) {
   render() {
     return (
       <p
-        attrs={{ id: "foo" }}
+        id="foo"
         className="bar"
-        on={{ mouseenter: (e) => console.log(e.target.innerText) }}
+        on-mouseenter={(e) => console.log(e.target.innerText)}
       >
         What a cool component
       </p>
@@ -61,14 +58,6 @@ class FirstComponent extends RotomElement {
 register("first-component", FirstComponent)
 ```
 
-Next, you're going to need some way of transforming the JSX at build time. The easiest way is transpiling your code with Babel using `@babel/plugin-transform-react-jsx` with Snabbdom pragma.
-
-Set up a `babel.config.json` or add to your existing config:
-
-```json
-{
-  "plugins": [["@babel/plugin-transform-react-jsx", { "pragma": "jsx" }]]
-}
-```
+_Note: If you use eslint, you might need to exclude `jsx` and `Fragment` from the rule `no-unused-vars`. Otherwise you'll get warnings in every file._
 
 Learn more about Snabbdom's JSX API in the [modules section](https://github.com/snabbdom/snabbdom#modules-documentation) of their documentation.

@@ -1,4 +1,4 @@
-Event listeners are vanilla javascript in Rotom. Bind the handler and create an event listener normally.
+Event listeners are vanilla javascript in Bulba. Bind the handler and create an event listener normally.
 
 First, bind the handler (either in the constructor or in `onMount`).
 

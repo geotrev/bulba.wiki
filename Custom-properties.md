@@ -1,11 +1,11 @@
-As mentioned in the [properties & state](https://github.com/geotrev/rotom/wiki/properties-&-state) article, you can still use vanilla properties in the constructor/class. The only difference is such properties _will not_ affect render state in any way.
+As mentioned in the [properties & state](https://github.com/geotrev/bulba/wiki/properties-&-state) article, you can still use vanilla properties in the constructor/class. The only difference is such properties _will not_ affect render state in any way.
 
 So what does that mean? Let's look at this example:
 
 ```js
-import { register, RotomElement } from "rotom"
+import { register, BulbaElement } from "bulba"
 
-class MyCoolElement extends RotomElement {
+class MyCoolElement extends BulbaElement {
   constructor() {
     super()
     this._isOpen = false
@@ -26,14 +26,14 @@ class MyCoolElement extends RotomElement {
 }
 ```
 
-Here, we have the `_isOpen` property, which is paired with `get`/`set` accessors. In this scenario, _you_ control the outcome of your property. It's effectively invisible to Rotom and all its features.
+Here, we have the `_isOpen` property, which is paired with `get`/`set` accessors. In this scenario, _you_ control the outcome of your property. It's effectively invisible to Bulba and all its features.
 
 If you were to then add `isOpen` to the `properties` getter, what do you think happens?
 
 ```js
-import { register, RotomElement } from "rotom"
+import { register, BulbaElement } from "bulba"
 
-class MyCoolElement extends RotomElement {
+class MyCoolElement extends BulbaElement {
   static get properties() {
     return {
       isOpen: {
@@ -65,18 +65,18 @@ Luckily, you can still use the features powering upgraded properties directly.
 
 ---
 
-Rotom comes with a [handful of methods](https://github.com/geotrev/rotom/wiki/Methods-&-Utilities) to manually control things like rendering. You can even manually call lifecycle hooks, too.
+Bulba comes with a [handful of methods](https://github.com/geotrev/bulba/wiki/Methods-&-Utilities) to manually control things like rendering. You can even manually call lifecycle hooks, too.
 
-To start, let's try to mimic the behavior of Rotom's render lifecycle while using a custom property with accessors. We'll borrow the previous `isOpen` example as a base:
+To start, let's try to mimic the behavior of Bulba's render lifecycle while using a custom property with accessors. We'll borrow the previous `isOpen` example as a base:
 
 ```js
-import { validateType, RotomElement , register } from "rotom"
+import { validateType, BulbaElement, register } from "bulba"
 
 const Types = {
-  isOpen: 'boolean'
+  isOpen: "boolean",
 }
 
-class MyCoolElement extends RotomElement {
+class MyCoolElement extends BulbaElement {
   // ...
 
   set isOpen(value) {
@@ -93,7 +93,7 @@ class MyCoolElement extends RotomElement {
     this.setAttribute("is-open", String(value))
 
     // If the attribute changed, trigger the lifecycle
-    this.elementAttributeChanged('is-open', oldValue, value)
+    this.elementAttributeChanged("is-open", oldValue, value)
 
     // Trigger the lifecycle callback
     this.elementPropertyChanged("isOpen", oldValue, value)
@@ -108,8 +108,8 @@ class MyCoolElement extends RotomElement {
 }
 ```
 
-**NOTE:** `requestRender` is asynchronous. See [Use lifecycle methods](https://github.com/geotrev/rotom/wiki/lifecycle-methods) to learn how you can track render state.
+**NOTE:** `requestRender` is asynchronous. See [Use lifecycle methods](https://github.com/geotrev/bulba/wiki/lifecycle-methods) to learn how you can track render state.
 
-This is very verbose and probably not how you want to write a custom property yourself. But here, that's the point: it's an escape hatch that you can use if the current tooling doesn't quite fit your use-case. 
+This is very verbose and probably not how you want to write a custom property yourself. But here, that's the point: it's an escape hatch that you can use if the current tooling doesn't quite fit your use-case.
 
 You should use this strategy **sparingly**, especially if you have a mixture of upgraded properties _and_ custom properties.

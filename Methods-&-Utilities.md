@@ -29,7 +29,7 @@ someCallbackMethod() {
 
 This is an internal accessor that returns a unique identifier. E.g., `252u296xs51k7p6ph6v`.
 
-You can access the id using the `rotom-id` attribute on the host.
+You can access the id using the `bulba-id` attribute on the host.
 
 ## `validateType(thisArg, propertyName, value, expectedType)` (named export)
 
@@ -41,4 +41,4 @@ Compares your property type. Useful if you are doing computations or other manip
 
 ---
 
-In addition to the above, all [lifecycle methods](https://github.com/geotrev/rotom/wiki/lifecycle-methods) are available to be called manually, if necessary.
+In addition to the above, all [lifecycle methods](https://github.com/geotrev/bulba/wiki/lifecycle-methods) are available to be called manually, if necessary.
