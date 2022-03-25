@@ -25,6 +25,8 @@ someCallbackMethod() {
 }
 ```
 
+See more about [lifecycle methods](https://github.com/geotrev/bulba/wiki/lifecycle-methods).
+
 ## `elementId` (instance property)
 
 This is an internal accessor that returns a unique identifier. E.g., `252u296xs51k7p6ph6v`.
@@ -38,7 +40,3 @@ _UPDATED: This was an instance method in versions `0.7.x` and lower.._
 Compares your property type. Useful if you are doing computations or other manipulations involving a reflected property.
 
 **Use this method with caution for reflected properties.** You run the risk of XSS vulnerabilities. Be sure to sanitize the value first.
-
----
-
-In addition to the above, all [lifecycle methods](https://github.com/geotrev/bulba/wiki/lifecycle-methods) are available to be called manually, if necessary.

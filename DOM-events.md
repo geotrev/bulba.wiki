@@ -1,21 +1,16 @@
 Event listeners are vanilla javascript in Bulba. Bind the handler and create an event listener normally.
 
-First, bind the handler (either in the constructor or in `onMount`).
+## Template example
+
+Wait until `onMount()` to query and set an event listener to your component elements.
 
 ```js
 constructor() {
   this.handleClick = this.handleClick.bind(this)
 }
-```
 
-Then you can register events by querying the element and adding a new listener. **Always wait to query** until `onMount`, as no nodes will have rendered until then.
+handleClick() {/**/}
 
-```js
-handleClick() {
-  // ...
-}
-
-// always wait to query until onMount
 onMount() {
   this.button = this.shadowRoot.querySelector(".my-button")
   this.button.addEventListener("click", this.handleClick)
@@ -26,8 +21,20 @@ onUnmount() {
 }
 ```
 
-Note that if you add any events, make sure you deregister it in `onUnmount`.
+## JSX example
 
----
+Similar to the template example, but you can bind right to the JSX node in question.
 
-If you're using JSX, then event handlers can be bound directly in JSX via the `on` property. See [Snabbdom's documentation](https://github.com/snabbdom/snabbdom#the-eventlisteners-module) for more.
+```js
+constructor() {
+  this.handleClick = this.handleClick.bind(this)
+}
+
+handleClick() {/**/}
+
+render() {
+  return (
+    <button on-click={this.handleClick}>Click me</button>
+  )
+}
+```

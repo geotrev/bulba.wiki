@@ -7,9 +7,10 @@ Creating a new element is cheap and easy. You can do so by extending the base co
 Once you've [installed](https://github.com/geotrev/bulba/tree/master#install) the package, you can quickly spin up a custom element for yourself:
 
 ```js
-import { BulbaElement, register } from "bulba"
+import { BulbaElement, register } from "@bulba/element"
+import { Renderer } from "@bulba/template"
 
-class FancyHeading extends BulbaElement {
+class FancyHeading extends BulbaElement(Renderer) {
   render() {
     return `
       <h2 class='is-fancy'>

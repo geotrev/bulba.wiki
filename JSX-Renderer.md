@@ -46,7 +46,7 @@ Read about Snabbdom's [JSX syntax](https://github.com/snabbdom/snabbdom#modules-
 
 ```jsx
 // Vanilla Snabbdom
-<button attrs={{"aria-labelledby": "foobar" }}>Click me</button>
+<button attrs={{ "aria-labelledby": "foobar" }}>Click me</button>
 // Bulba
 <button aria-labelledby="foobar">Click me</button>
 ```
